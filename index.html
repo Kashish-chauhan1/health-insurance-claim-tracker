@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Health Insurance Claim Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Health Insurance Claim Tracker</h1>
+
+  <!-- 1. DASHBOARD -->
+  <div class="box">
+    <h2>Dashboard</h2>
+    <p>Total claims: <b id="totalClaims">0</b></p>
+    <p>Pending: <b id="pendingClaims">0</b></p>
+    <p>Approved: <b id="approvedClaims">0</b></p>
+    <p>Rejected: <b id="rejectedClaims">0</b></p>
+    <p>Total amount: ₹<b id="totalAmount">0</b></p>
+  </div>
+
+  <!-- 2. POLICY RECORDS -->
+  <div class="box">
+    <h2>Add Policy</h2>
+    <input type="text" id="policyCompany" placeholder="Insurance company">
+    <input type="text" id="policyNumber" placeholder="Policy number">
+    <button onclick="addPolicy()">Add Policy</button>
+    <button onclick="deleteAll()">Delete Everything</button>
+    <ul id="policyList"></ul>
+  </div>
+
+  <!-- 3. CREATE CLAIM -->
+  <div class="box">
+    <h2>Create Claim</h2>
+
+    <p>Select policy:</p>
+    <select id="claimPolicy"></select>
+
+    <input type="text" id="claimTitle" placeholder="Claim title (e.g. Surgery)">
+    <input type="number" id="claimAmount" placeholder="Amount">
+
+    <p>Claim date:</p>
+    <input type="date" id="claimDate">
+
+    <p>Reminder date:</p>
+    <input type="date" id="reminderDate">
+
+    <textarea id="claimNote" placeholder="Write a note..."></textarea>
+
+    <p>Documents submitted:</p>
+    <label><input type="checkbox" id="doc1"> Hospital Bill</label>
+    <label><input type="checkbox" id="doc2"> Discharge Summary</label>
+    <label><input type="checkbox" id="doc3"> ID Proof</label>
+
+    <br><br>
+    <button onclick="addClaim()">Add Claim</button>
+  </div>
+
+  <!-- 4. ALL CLAIMS (search + filter) -->
+  <div class="box">
+    <h2>All Claims</h2>
+
+    <input type="text" id="searchBox" placeholder="Search by title" onkeyup="showClaims()">
+
+    <select id="filterStatus" onchange="showClaims()">
+      <option value="All">All</option>
+      <option value="Pending">Pending</option>
+      <option value="Approved">Approved</option>
+      <option value="Rejected">Rejected</option>
+    </select>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Policy</th>
+            <th>Amount</th>
+            <th>Claim Date</th>
+            <th>Documents</th>
+            <th>Reminder</th>
+            <th>Status</th>
+            <th>Timeline</th>
+            <th>Note</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody id="claimTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
