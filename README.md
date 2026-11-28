@@ -2,41 +2,17 @@
 
 A static HTML, CSS, and JavaScript application.
 
-## Run locally
-
+## Run Locally
 1. Download or clone this repository.
-2. Open `index.html` in a browser.
-
-For a local development server, you can also use the VS Code **Live Server** extension.
-
-## Push this project to GitHub
-
-Create an empty repository on GitHub, then run these commands in the project folder:
-
-```bash
-git init
-git add .
-git commit -m "Add Health Insurance Claim Tracker"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
-```
-
-Replace the remote URL with your own GitHub repository URL.
+2. Open `index.html` in your browser.
+3. Alternatively, use VS Code Live Server.
 
 ## Deploy on Render
+1. Connect this GitHub repository to Render.
+2. Select Static Site.
+3. Build Command: `echo "Static site - no build required"`
+4. Publish Directory: `.`
+5. Click Deploy.
 
-1. Sign in to Render and choose **New +** → **Blueprint** (or create a **Static Site**).
-2. Connect your GitHub account and select this repository.
-3. If creating a Static Site manually, use:
-   - Build command: `echo "Static site - no build required"`
-   - Publish directory: `.`
-4. Deploy. Render will provide a public URL.
-
-The included `render.yaml` describes the static-site deployment for Render Blueprint.
-
-## Data storage note
-
-The current version saves policies and claims in the browser's `localStorage`. It does not connect to MongoDB, and data is not shared between browsers or devices. Clearing browser storage can remove the saved records.
-
-Because this app concerns health-insurance claims, do not enter real patient, policy, identity, or medical information into this demo version. A production version should use a secure backend, authentication, access controls, and encrypted storage before handling sensitive information.
+## Data Storage
+This version uses browser localStorage. It does not currently connect to MongoDB.
